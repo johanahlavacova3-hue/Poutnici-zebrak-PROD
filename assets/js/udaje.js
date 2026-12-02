@@ -9,20 +9,15 @@
    Když fotka chybí, ukáže se šedý rámeček s panáčkem.
    ========================================================= */
 window.VEDOUCI = [
-  { id: 'bubu',   jmeno: 'Tomáš Černý', prezdivka: 'Fekete', role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/01.jpg' },
-  { id: 'tomas',  jmeno: 'Johana Hlaváčová',  prezdivka: 'Jóža',     role: 'Vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/02.jpg' },
-  { id: 'v3',     jmeno: 'Bára Elgerová', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/03.jpg' },
-  { id: 'v4',     jmeno: 'Jan Šimurda', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/04.jpg' },
-  { id: 'v5',     jmeno: 'Štěpán Kolář', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/05.jpg' },
-  { id: 'v6',     jmeno: 'David Elger', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/06.jpg' },
+  { id: 'bubu',   jmeno: 'Bubu Collins', prezdivka: 'Bubu', role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/01.jpg' },
+  { id: 'tomas',  jmeno: 'Tomáš Černý',  prezdivka: '',     role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/02.jpg' },
+  { id: 'v3',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/03.jpg' },
+  { id: 'v4',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/04.jpg' },
+  { id: 'v5',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/05.jpg' },
+  { id: 'v6',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/06.jpg' },
   { id: 'v7',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/07.jpg' },
-  { id: 'v8',     jmeno: 'Anička Sýkorová', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/08.jpg' },
-  { id: 'v9',     jmeno: 'Robin Roušal', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' }, 
-   { id: 'v9',     jmeno: 'Pety Marková', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' },
-   { id: 'v9',     jmeno: 'Vojta Valta', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' },
-   { id: 'v9',     jmeno: 'Kateřina Pelcová', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' },
-   { id: 'v9',     jmeno: 'Adéla Kapalová', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' }
-   
+  { id: 'v8',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/08.jpg' },
+  { id: 'v9',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' }
 ];
 
 /* =========================================================
@@ -33,11 +28,12 @@ window.VEDOUCI = [
 window.ODDIL = {
   nazev: 'Poutníci',
   podtitul: 'Turistický oddíl Žebrák',
-  provozovatel: 'DOPLŇ: název spolku, z. s.',          // přesný název z rejstříku
-  sidlo: 'DOPLŇ: ulice č. p., PSČ Žebrák',
-  ico: 'DOPLŇ',
-  rejstrik: 'Spolek zapsaný ve spolkovém rejstříku u Krajského soudu v Praze, oddíl L, vložka DOPLŇ',
-  ucet: '',                                             // číslo účtu pro platby (nepovinné)
+  provozovatel: 'STŘELA Žebrák, z.s.',                  // údaje podle strelazebrak.cz (Kontakt, GDPR)
+  sidlo: 'Vápenice 56, 267 53 Žebrák',
+  ico: '228 47 499',
+  rejstrik: 'Spolek zapsaný ve spolkovém rejstříku vedeném Městským soudem v Praze, oddíl L, vložka 22170',
+  datovka: '6aenimk',                                   // datová schránka
+  ucet: '',                                             // číslo účtu pro platby (nepovinné; spolek má 2900096887/2010)
   mail: 'turistikazebrak@email.cz',
   tel: '+420 333 444 555',
   schuzky: 'Každý pátek 16.00–17.30',

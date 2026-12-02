@@ -44,7 +44,7 @@
     pat.innerHTML =
       '<div class="paticka__obsah">' +
         '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="./">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
-        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
+        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.datovka, 'Datová schránka: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Kontakt</h2>' +
           (O.mail ? '<p><a href="mailto:' + esc(O.mail) + '">' + esc(O.mail) + '</a></p>' : '') +
           (O.tel ? '<p><a href="' + telHref(O.tel) + '">' + esc(O.tel.replace(/^\+/, '+ ')) + '</a></p>' : '') +
@@ -101,6 +101,46 @@
     window.addEventListener('scroll', barvaHlavicky, { passive: true });
     window.addEventListener('resize', barvaHlavicky);
     barvaHlavicky();
+  }
+
+  /* Poutníci na úvodu: písmena jemně uhýbají kurzoru (tvar nápisu zůstává) */
+  var nazev = document.querySelector('.hero__nazev svg');
+  if (nazev && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    var pismena = Array.prototype.slice.call(nazev.querySelectorAll('.pis, .tec'));
+    var stredy = [], mx = null, my = null, ceka = false;
+    var zmer = function () {
+      stredy = pismena.map(function (p) { var r = p.getBoundingClientRect(); return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY]; });
+    };
+    var kresli = function () {
+      ceka = false;
+      var meritko = 1720 / nazev.getBoundingClientRect().width;
+      pismena.forEach(function (p, i) {
+        if (mx === null) { p.style.translate = ''; return; }
+        var dx = stredy[i][0] - mx, dy = stredy[i][1] - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var sila = 12 * Math.exp(-d / 260);                       // max ~12 px, rychle slábne
+        p.style.translate = (dx / d * sila * meritko).toFixed(1) + 'px ' + (dy / d * sila * meritko).toFixed(1) + 'px';
+      });
+    };
+    var plan = function () { if (!ceka) { ceka = true; requestAnimationFrame(kresli); } };
+    zmer();
+    window.addEventListener('resize', zmer);
+    window.addEventListener('load', zmer);
+    document.addEventListener('mousemove', function (ev) { mx = ev.pageX; my = ev.pageY; plan(); }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = null; plan(); });
+  }
+
+  /* favikona stromečku: houpe se ve větru (Firefox to umí sám z SVG, Chrome přes snímky) */
+  var fav = document.getElementById('favicon');
+  if (fav && /Chrome|Edg/.test(navigator.userAgent) && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var tmava = window.matchMedia('(prefers-color-scheme: dark)').matches ? '%23F2EFE5' : '%23111';
+    var snimky = [];
+    for (var k = 0; k < 16; k++) {
+      var uhel = (4 * Math.sin(k / 16 * 2 * Math.PI)).toFixed(2);
+      snimky.push("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath transform='rotate(" + uhel +
+        " 32 61)' fill='" + tmava + "' d='M32 4 L46 27 L41 27 L56 50 L36 50 L36 61 L28 61 L28 50 L8 50 L23 27 L18 27 Z'/%3E%3C/svg%3E");
+    }
+    var snimek = 0;
+    setInterval(function () { if (!document.hidden) { fav.href = snimky[snimek = (snimek + 1) % 16]; } }, 150);
   }
 
   var rok = document.getElementById('rok');

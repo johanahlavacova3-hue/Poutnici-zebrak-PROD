@@ -887,3 +887,48 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .list--text h2 { font-size: calc(33 * var(--u)); margin: calc(44 * var(--u)) 0 calc(14 * var(--u)); }
   .list--text p, .list--text li { font-size: calc(20 * var(--u)); }
 }
+
+
+/* =========================================================
+   12. DOLADĚNÍ: menu hover = vybraná položka · pruh · tráva · pila · Poutníci
+   ========================================================= */
+/* menu: při najetí vypadá položka stejně jako vybraná (modrá pilulka) */
+.menu a:not([aria-current]):hover,
+:is(.hlavicka--zelena, .hlavicka--oranz, .hlavicka--modra) .menu a:not([aria-current]):hover { background: var(--modra); color: #fff; }
+.hlavicka--modra .menu a:not([aria-current]):hover { background: #fff; color: var(--modra); }
+@media (min-width: 1100px) {
+  .menu a { transition: none; }
+  .menu a:hover, .menu a[aria-current="page"] {
+    top: calc(18 * var(--u)); height: calc(21 * var(--u)); width: auto;
+    padding: calc(6 * var(--u)) calc(10 * var(--u)) 0; border-radius: calc(11 * var(--u));
+  }
+  /* levá hrana pilulky = levá hrana textu − 10 (text zůstává na místě) */
+  .menu__kontakty:hover, .menu__kontakty[aria-current="page"]   { left: calc(1457 * var(--u)); }
+  .menu__minitabor:hover, .menu__minitabor[aria-current="page"] { left: calc(1586 * var(--u)); }
+  .menu__chata:hover, .menu__chata[aria-current="page"]         { left: calc(1729 * var(--u)); }
+  .menu--bez-chaty .menu__kontakty:hover, .menu--bez-chaty .menu__kontakty[aria-current="page"]   { left: calc(1586 * var(--u)); }
+  .menu--bez-chaty .menu__minitabor:hover, .menu--bez-chaty .menu__minitabor[aria-current="page"] { left: calc(1729 * var(--u)); }
+}
+
+/* pruh: text svisle uprostřed, dole stejně místa jako nahoře */
+.pruh { display: flex; align-items: center; height: 34px; padding: 0 !important; }
+.pruh__pas { align-items: center; }
+.pruh__pas span { display: inline-block !important; line-height: 1 !important; text-box: none !important; }
+@media (min-width: 1100px) { .pruh { height: calc(32 * var(--u)); } }
+
+/* tráva: jen jemné pohupování */
+@media (prefers-reduced-motion: no-preference) {
+  .steblo { animation: steblo-jemne 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.6s); }
+  @keyframes steblo-jemne { 0%, 100% { rotate: 1.5deg; } 50% { rotate: -3.5deg; } }
+}
+
+/* pila: pohyb je uvnitř SVG (pila řeže sem a tam, hoblinky odskakují zvlášť) */
+.makame__pila img { animation: none !important; }
+@media (min-width: 1100px) { .makame__pila { left: calc(740 * var(--u)); top: calc(2 * var(--u)); width: calc(1195 * var(--u)); } }
+
+/* Poutníci: inline SVG, písmena jemně uhýbají myši (efekty.js), tvar zůstává */
+.hero__nazev svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__nazev .pis, .hero__nazev .tec { transition: translate .6s cubic-bezier(.2, .8, .3, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__nazev svg { animation: hero-in 1s cubic-bezier(.3, 1.4, .5, 1) both; }
+}
