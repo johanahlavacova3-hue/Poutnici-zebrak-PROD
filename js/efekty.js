@@ -103,31 +103,34 @@
     barvaHlavicky();
   }
 
-  /* Poutníci na úvodu: písmena jemně uhýbají kurzoru (tvar nápisu zůstává) */
-  var nazev = document.querySelector('.hero__nazev svg');
-  if (nazev && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    var pismena = Array.prototype.slice.call(nazev.querySelectorAll('.pis, .tec'));
+  /* prvky jemně uhýbají kurzoru (Poutníci na úvodu, odpočet na Minitáboru) – tvar zůstává */
+  var uhybej = function (prvky, maxPx, meritko) {
+    if (!prvky.length || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
     var stredy = [], mx = null, my = null, ceka = false;
     var zmer = function () {
-      stredy = pismena.map(function (p) { var r = p.getBoundingClientRect(); return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY]; });
+      prvky.forEach(function (p) { p.style.translate = ''; });
+      stredy = prvky.map(function (p) { var r = p.getBoundingClientRect(); return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY]; });
     };
     var kresli = function () {
       ceka = false;
-      var meritko = 1720 / nazev.getBoundingClientRect().width;
-      pismena.forEach(function (p, i) {
+      var m = meritko ? meritko() : 1;
+      prvky.forEach(function (p, i) {
         if (mx === null) { p.style.translate = ''; return; }
         var dx = stredy[i][0] - mx, dy = stredy[i][1] - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var sila = 12 * Math.exp(-d / 260);                       // max ~12 px, rychle slábne
-        p.style.translate = (dx / d * sila * meritko).toFixed(1) + 'px ' + (dy / d * sila * meritko).toFixed(1) + 'px';
+        var sila = maxPx * Math.exp(-d / 260);
+        p.style.translate = (dx / d * sila * m).toFixed(1) + 'px ' + (dy / d * sila * m).toFixed(1) + 'px';
       });
     };
     var plan = function () { if (!ceka) { ceka = true; requestAnimationFrame(kresli); } };
     zmer();
     window.addEventListener('resize', zmer);
-    window.addEventListener('load', zmer);
+    window.addEventListener('load', function () { setTimeout(zmer, 1600); });   // až doběhnou úvodní animace
     document.addEventListener('mousemove', function (ev) { mx = ev.pageX; my = ev.pageY; plan(); }, { passive: true });
     document.addEventListener('mouseleave', function () { mx = null; plan(); });
-  }
+  };
+  var nazev = document.querySelector('.hero__nazev svg');
+  if (nazev) uhybej(Array.prototype.slice.call(nazev.querySelectorAll('.pis, .tec')), 12, function () { return 1720 / nazev.getBoundingClientRect().width; });
+  uhybej(['odpocetNad', 'odpocetDni', 'odpocetSlovo', 'odpocetPod'].map(function (id) { return document.getElementById(id); }).filter(Boolean), 9);
 
   /* favikona stromečku: houpe se ve větru (Firefox to umí sám z SVG, Chrome přes snímky) */
   var fav = document.getElementById('favicon');

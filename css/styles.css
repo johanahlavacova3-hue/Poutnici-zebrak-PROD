@@ -267,16 +267,9 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .menu__minitabor { left: calc((1596 - 22) * var(--u)); }
   .menu__chata     { left: calc((1739 - 22) * var(--u)); }
   /* aktivní položka: malá modrá pilulka výšky 21 od y 18 (verzálky dál od y 24) */
-  .menu a[aria-current="page"] {
-    top: calc(18 * var(--u)); height: calc(21 * var(--u));
-    padding: calc(6 * var(--u)) 0 0; text-align: center; border-radius: calc(11 * var(--u));
-  }
-  .menu__chata[aria-current="page"]     { left: calc(1718 * var(--u)); width: calc(89 * var(--u)); }
-  .menu__minitabor[aria-current="page"] { left: calc(1586 * var(--u)); width: calc(97 * var(--u)); }
   /* menu bez Chaty (ostrá verze): položky se posunou doprava o jedno místo */
   .menu--bez-chaty .menu__kontakty  { left: calc((1596 - 22) * var(--u)); }
   .menu--bez-chaty .menu__minitabor { left: calc((1739 - 22) * var(--u)); }
-  .menu--bez-chaty .menu__minitabor[aria-current="page"] { left: calc(1729 * var(--u)); }
 
   /* list = plátno 1920 × 1022 (1080 − hlavička) */
   .list { display: block; position: relative; height: calc(1022 * var(--u)); padding: 0; overflow: clip; }
@@ -720,15 +713,13 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .makame__pila { left: calc(770 * var(--u)); top: calc(32 * var(--u)); width: calc(1135 * var(--u)); }
 
   /* 3. Naši vedoucí – mřížka 3 × 3 (fotka 200 × 200, sloupce po 645 px, řádky po 250 px) */
-  .list--vedouci { height: calc(1100 * var(--u)); }
-  .vedouci-seznam { position: absolute; inset: 0; display: block; }
-  .vedouci { position: absolute; display: block; width: calc(600 * var(--u)); height: calc(200 * var(--u)); }
-  .vedouci:nth-child(3n+1) { left: calc(39 * var(--u)); }
-  .vedouci:nth-child(3n+2) { left: calc(684 * var(--u)); }
-  .vedouci:nth-child(3n)   { left: calc(1329 * var(--u)); }
-  .vedouci:nth-child(-n+3) { top: calc(342 * var(--u)); }
-  .vedouci:nth-child(n+4):nth-child(-n+6) { top: calc(592 * var(--u)); }
-  .vedouci:nth-child(n+7) { top: calc(841 * var(--u)); }
+  /* vedoucí: mřížka 3 sloupce, řádků kolik je potřeba (sekce se natáhne sama) */
+  .list--vedouci { height: auto; padding-bottom: calc(58 * var(--u)); }
+  .list--vedouci > .vedouci-seznam {
+    position: relative; margin: calc(342 * var(--u)) 0 0 calc(39 * var(--u));
+    display: grid; grid-template-columns: repeat(3, calc(600 * var(--u))); column-gap: calc(45 * var(--u)); row-gap: calc(50 * var(--u));
+  }
+  .vedouci { position: relative; display: block; width: calc(600 * var(--u)); height: calc(200 * var(--u)); }
   .vedouci__foto { position: absolute; left: 0; top: 0; width: calc(200 * var(--u)); height: calc(200 * var(--u)); border-radius: calc(12 * var(--u)); }
   .vedouci__text { position: absolute; left: calc(242 * var(--u)); top: 0; width: calc(358 * var(--u)); height: 100%; display: block; }
   .vedouci__text > * { position: absolute; left: 0; margin: 0; white-space: nowrap; }
@@ -830,7 +821,6 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 @media (min-width: 1100px) { .pruh__pas span { padding-right: calc(150 * var(--u)) !important; } }
 @media (prefers-reduced-motion: no-preference) {
   .pruh__pas { animation: pruh 13s linear infinite; }
-  .pruh:hover .pruh__pas { animation-play-state: paused; }
   @keyframes pruh { to { translate: -50% 0; } }
 }
 
@@ -897,17 +887,15 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 :is(.hlavicka--zelena, .hlavicka--oranz, .hlavicka--modra) .menu a:not([aria-current]):hover { background: var(--modra); color: #fff; }
 .hlavicka--modra .menu a:not([aria-current]):hover { background: #fff; color: var(--modra); }
 @media (min-width: 1100px) {
-  .menu a { transition: none; }
-  .menu a:hover, .menu a[aria-current="page"] {
-    top: calc(18 * var(--u)); height: calc(21 * var(--u)); width: auto;
-    padding: calc(6 * var(--u)) calc(10 * var(--u)) 0; border-radius: calc(11 * var(--u));
+  /* pilulka se kreslí pod textem (::before) – odkaz se při najetí nehýbe ani nemění velikost, takže nebliká */
+  .menu a, .menu a:hover, .menu a[aria-current="page"], :is(.hlavicka--zelena, .hlavicka--oranz, .hlavicka--modra) .menu a:hover,
+  .hlavicka--modra .menu a[aria-current="page"] { background: transparent !important; isolation: isolate; transition: color .15s ease; }
+  .menu a::before {
+    content: ''; position: absolute; z-index: -1; left: calc(12 * var(--u)); right: calc(12 * var(--u));
+    top: calc(8 * var(--u)); height: calc(21 * var(--u)); border-radius: calc(11 * var(--u)); background: transparent; transition: background-color .15s ease;
   }
-  /* levá hrana pilulky = levá hrana textu − 10 (text zůstává na místě) */
-  .menu__kontakty:hover, .menu__kontakty[aria-current="page"]   { left: calc(1457 * var(--u)); }
-  .menu__minitabor:hover, .menu__minitabor[aria-current="page"] { left: calc(1586 * var(--u)); }
-  .menu__chata:hover, .menu__chata[aria-current="page"]         { left: calc(1729 * var(--u)); }
-  .menu--bez-chaty .menu__kontakty:hover, .menu--bez-chaty .menu__kontakty[aria-current="page"]   { left: calc(1586 * var(--u)); }
-  .menu--bez-chaty .menu__minitabor:hover, .menu--bez-chaty .menu__minitabor[aria-current="page"] { left: calc(1729 * var(--u)); }
+  .menu a:hover::before, .menu a[aria-current="page"]::before { background: var(--modra); }
+  .hlavicka--modra .menu a:hover::before, .hlavicka--modra .menu a[aria-current="page"]::before { background: #fff; }
 }
 
 /* pruh: text svisle uprostřed, dole stejně místa jako nahoře */
@@ -932,3 +920,7 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 @media (prefers-reduced-motion: no-preference) {
   .hero__nazev svg { animation: hero-in 1s cubic-bezier(.3, 1.4, .5, 1) both; }
 }
+
+/* odpočet na Minitáboru: části jemně uhýbají myši (efekty.js) */
+#odpocetDni, #odpocetSlovo { display: inline-block; }
+#odpocetNad, #odpocetDni, #odpocetSlovo, #odpocetPod { transition: translate .6s cubic-bezier(.2, .8, .3, 1); }
