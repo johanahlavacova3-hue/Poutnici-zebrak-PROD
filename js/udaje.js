@@ -34,7 +34,7 @@ window.ODDIL = {
   podtitul: 'Turistický oddíl Žebrák',
   provozovatel: 'STŘELA Žebrák, z.s.',                  // údaje podle strelazebrak.cz (Kontakt, GDPR)
   sidlo: 'Vápenice 56, 267 53 Žebrák',
-  ico: '228 47 499',
+  ico: '228 47 499 asi',
   rejstrik: 'Spolek zapsaný ve spolkovém rejstříku vedeném Městským soudem v Praze, oddíl L, vložka 22170',
   datovka: '6aenimk',                                   // datová schránka
   ucet: '',                                             // číslo účtu pro platby (nepovinné; spolek má 2900096887/2010)
