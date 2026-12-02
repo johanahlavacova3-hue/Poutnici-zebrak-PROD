@@ -9,15 +9,15 @@
    Když fotka chybí, ukáže se šedý rámeček s panáčkem.
    ========================================================= */
 window.VEDOUCI = [
-  { id: 'bubu',   jmeno: 'Tomáš Černý', prezdivka: 'Bubu', role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/01.jpg' },
-  { id: 'tomas',  jmeno: 'Bára Elgerová',  prezdivka: '',     role: 'Vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/02.jpg' },
-  { id: 'v3',     jmeno: 'Johana Hlaváčová', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/03.jpg' },
-  { id: 'v4',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/04.jpg' },
-  { id: 'v5',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/05.jpg' },
-  { id: 'v6',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/06.jpg' },
-  { id: 'v7',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/07.jpg' },
-  { id: 'v8',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/08.jpg' },
-  { id: 'v9',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' }
+  { id: 'bubu',   jmeno: 'Bubu Collins', prezdivka: 'Bubu', role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/01.jpg' },
+  { id: 'tomas',  jmeno: 'Tomáš Černý',  prezdivka: '',     role: 'Hlavní vedoucí', tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/02.jpg' },
+  { id: 'v3',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/03.jpg' },
+  { id: 'v4',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/04.jpg' },
+  { id: 'v5',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/05.jpg' },
+  { id: 'v6',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/06.jpg' },
+  { id: 'v7',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/07.jpg' },
+  { id: 'v8',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/08.jpg' },
+  { id: 'v9',     jmeno: 'Bubu Collins', prezdivka: '',     role: 'Vedoucí',        tel: '+420 333 444 555', mail: 'turistika@zebrak.cz', foto: 'assets/img/vedouci/09.jpg' }
 ];
 
 /* =========================================================

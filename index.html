@@ -16,16 +16,15 @@
 
   <!-- ============ HLAVIČKA ============ -->
   <header class="hlavicka">
-    <a class="logo" href="index.html" aria-label="Poutníci – úvod">Poutníci</a>
+    <a class="logo" href="./" aria-label="Poutníci – úvod">Poutníci</a>
 
     <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
       <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
     </button>
 
-    <nav class="menu" id="menu" aria-label="Hlavní menu">
-      <a class="menu__kontakty" href="index.html#vedouci">Kontakty</a>
-      <a class="menu__minitabor" href="minitabor.html">Minitábor</a>
-      <a class="menu__chata" href="chata.html">Chata</a>
+    <nav class="menu menu--bez-chaty" id="menu" aria-label="Hlavní menu">
+      <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor">Minitábor</a>
     </nav>
   </header>
 
@@ -40,13 +39,12 @@
     <section class="list list--makame" id="makame" data-hlavicka="modra">
       <h2 class="makame__nazev"><img src="assets/img/uvod/makame.svg" alt="Makáme na tom!" width="515" height="335"></h2>
       <p class="makame__text">Děláme si vlastní webovky! <br>Zatím máme pouze pár <br>stránek, ale připravujeme <br>další.</p>
-      <a class="tl-velke tl-velke--bile makame__tl makame__tl--1" href="chata.html">Chata</a>
-      <a class="tl-velke tl-velke--bile makame__tl makame__tl--2" href="minitabor.html">Minitábor</a>
+      <a class="tl-velke tl-velke--bile makame__tl makame__tl--1" href="minitabor">Minitábor</a>
       <div class="makame__pila" aria-hidden="true"><img src="assets/img/uvod/pila-velka.svg" alt="" width="1135" height="815"></div>
     </section>
 
     <!-- ============ 3. NAŠI VEDOUCÍ ============ -->
-    <section class="list list--vedouci" id="vedouci">
+    <section class="list list--vedouci" id="kontakty">
       <h2 class="nadpis">Naši vedoucí</h2>
       <p class="odstavec">Potřebujete poradit? Chcete nám něco sdělit? Neváhejte se na nás obrátit!</p>
       <ul class="vedouci-seznam" data-vedouci="vsichni"><!-- vyplňuje se v assets/js/udaje.js --></ul>

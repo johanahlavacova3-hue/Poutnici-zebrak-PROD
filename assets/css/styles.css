@@ -273,6 +273,10 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   }
   .menu__chata[aria-current="page"]     { left: calc(1718 * var(--u)); width: calc(89 * var(--u)); }
   .menu__minitabor[aria-current="page"] { left: calc(1586 * var(--u)); width: calc(97 * var(--u)); }
+  /* menu bez Chaty (ostrá verze): položky se posunou doprava o jedno místo */
+  .menu--bez-chaty .menu__kontakty  { left: calc((1596 - 22) * var(--u)); }
+  .menu--bez-chaty .menu__minitabor { left: calc((1739 - 22) * var(--u)); }
+  .menu--bez-chaty .menu__minitabor[aria-current="page"] { left: calc(1729 * var(--u)); }
 
   /* list = plátno 1920 × 1022 (1080 − hlavička) */
   .list { display: block; position: relative; height: calc(1022 * var(--u)); padding: 0; overflow: clip; }

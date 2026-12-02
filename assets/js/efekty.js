@@ -7,8 +7,12 @@
   /* ---- vedoucí a patička z assets/js/udaje.js (vyplňuje se jen tam) ---- */
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var telHref = function (t) { return 'tel:' + String(t).replace(/[^\d+]/g, ''); };
+  // fotka: co je v udaje.js u „foto“; když tam není (nebo soubor chybí), zkusí se assets/img/vedouci/<id>.jpg
   var foto = function (v, trida) {
-    return '<span class="' + trida + ' ramecek">' + (v.foto ? '<img src="' + esc(v.foto) + '" alt="' + esc(v.jmeno) + '" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+    var zaloha = v.id ? 'assets/img/vedouci/' + v.id + '.jpg' : '';
+    var src = v.foto || zaloha;
+    var zalohaJs = zaloha && zaloha !== src ? "if(!this.dataset.z){this.dataset.z=1;this.src='" + esc(zaloha) + "';return}" : '';
+    return '<span class="' + trida + ' ramecek">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(v.jmeno) + '" loading="lazy" onerror="' + zalohaJs + 'this.remove()">' : '') + '</span>';
   };
   var seznam = window.VEDOUCI || [];
   Array.prototype.forEach.call(document.querySelectorAll('[data-vedouci]'), function (kam) {
@@ -32,18 +36,21 @@
 
   var pat = document.getElementById('paticka'), O = window.ODDIL;
   if (pat && O) {
+    // odkazy v patičce = stejné stránky jako v menu (co není v menu, není ani tady)
+    var odkazy = Array.prototype.map.call(document.querySelectorAll('.menu a'), function (a) {
+      return '<p><a href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a></p>';
+    }).join('');
     var r = function (t, pre) { return t ? '<p>' + (pre || '') + esc(t) + '</p>' : ''; };
     pat.innerHTML =
       '<div class="paticka__obsah">' +
-        '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="index.html">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
+        '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="./">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Kontakt</h2>' +
           (O.mail ? '<p><a href="mailto:' + esc(O.mail) + '">' + esc(O.mail) + '</a></p>' : '') +
           (O.tel ? '<p><a href="' + telHref(O.tel) + '">' + esc(O.tel.replace(/^\+/, '+ ')) + '</a></p>' : '') +
           r(O.schuzky) + r(O.klubovna) + '</div>' +
         '<nav class="paticka__sl" aria-label="Odkazy v patičce"><h2 class="paticka__nadpis">Stránky</h2>' +
-          '<p><a href="chata.html">Chata</a></p><p><a href="minitabor.html">Minitábor</a></p><p><a href="index.html#vedouci">Kontakty</a></p>' +
-          '<p><a href="ochrana-udaju.html">Ochrana osobních údajů</a></p></nav>' +
+          odkazy + '<p><a href="ochrana-udaju">Ochrana osobních údajů</a></p></nav>' +
       '</div>' +
       '<div class="paticka__spodek"><p>© <span id="rok"></span> ' + esc(O.nazev) + ' · ' + esc(O.provozovatel) + '</p>' +
       '<p>Web nepoužívá vlastní cookies. Vložená mapa (Mapy.cz) a přihláška (Google Formuláře) se řídí zásadami svých provozovatelů.</p></div>';
