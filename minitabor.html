@@ -8,6 +8,9 @@
 
   <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake.
        V nastavení projektu na fonts.adobe.com musí být Character set „All Characters“ (kvůli ř, ě, č, š, ž). -->
+  <link rel="icon" id="favicon" type="image/svg+xml" href="assets/img/favicon/strom.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/strom-32.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon/strom-180.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -22,9 +25,10 @@
       <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
     </button>
 
-    <nav class="menu menu--bez-chaty" id="menu" aria-label="Hlavní menu">
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
       <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
       <a class="menu__minitabor" href="minitabor" aria-current="page">Minitábor</a>
+      <a class="menu__chata" href="chata">Chata</a>
     </nav>
   </header>
 
@@ -83,7 +87,8 @@
     <section class="list list--chci" id="prihlaska">
       <h2 class="nadpis">Chci na minitábor</h2>
       <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
-      <a class="tl-velke tl-velke--oranz" id="zavaznaOdkaz" href="#prihlaseni">Závazně se přihlásit</a>
+      <!-- ZATÍM SKRYTO – závazné přihlášení (odkomentuj, až bude) -->
+      <!-- <a class="tl-velke tl-velke--oranz" id="zavaznaOdkaz" href="#prihlaseni">Závazně se přihlásit</a> -->
       <div class="stany" aria-hidden="true"><img class="stany__stany" src="assets/img/stany.svg" alt="" width="890" height="515"><svg class="stany__trava" viewBox="0 0 890 515" aria-hidden="true"><rect class="steblo" style="--i:0" x="749.2" y="272.3" width="14.9" height="41.1" transform="rotate(-14.0 756.6 292.8)"/><rect class="steblo" style="--i:1" x="19.1" y="275.6" width="14.9" height="41.0" transform="rotate(-14.0 26.5 296.1)"/><rect class="steblo" style="--i:2" x="263.3" y="325.6" width="14.8" height="41.0" transform="rotate(-14.0 270.7 346.1)"/><rect class="steblo" style="--i:3" x="750.5" y="347.9" width="13.8" height="35.8" transform="rotate(-33.7 757.4 365.8)"/><rect class="steblo" style="--i:4" x="20.4" y="351.2" width="13.7" height="35.8" transform="rotate(-33.7 27.2 369.1)"/><rect class="steblo" style="--i:5" x="859.3" y="355.9" width="13.8" height="41.0" transform="rotate(14.0 866.2 376.4)"/><rect class="steblo" style="--i:6" x="129.1" y="359.1" width="13.9" height="41.0" transform="rotate(14.0 136.1 379.6)"/><rect class="steblo" style="--i:7" x="204.7" y="375.6" width="14.8" height="41.1" transform="rotate(-14.0 212.1 396.2)"/><rect class="steblo" style="--i:8" x="499.2" y="404.4" width="14.8" height="41.1" transform="rotate(-14.0 506.6 425.0)"/><rect class="steblo" style="--i:9" x="779.2" y="409.2" width="13.9" height="41.0" transform="rotate(14.0 786.2 429.7)"/><rect class="steblo" style="--i:10" x="396.5" y="431.2" width="13.9" height="41.0" transform="rotate(14.0 403.4 451.7)"/><rect class="steblo" style="--i:11" x="205.9" y="451.2" width="13.9" height="35.8" transform="rotate(-33.7 212.9 469.1)"/><rect class="steblo" style="--i:12" x="550.5" y="455.2" width="13.8" height="35.9" transform="rotate(-33.7 557.4 473.1)"/><rect class="steblo" style="--i:13" x="314.7" y="459.2" width="13.8" height="41.0" transform="rotate(14.0 321.6 479.7)"/><rect class="steblo" style="--i:14" x="659.3" y="463.3" width="13.8" height="41.0" transform="rotate(14.0 666.2 483.8)"/></svg></div>
       <div class="pruh" aria-label="Přihlásit se můžete do 1. 4. 2027">
         <div class="pruh__pas" aria-hidden="true">
@@ -99,6 +104,7 @@
     </section>
 
     <!-- ============ 5. PŘIHLÁŠENÍ – 4 KROKY ============ -->
+    <!-- ZATÍM SKRYTO – závazné přihlášení (4 kroky). Až bude, smaž tento řádek a koncovou značku komentáře pod sekcí.
     <section class="list list--kroky" id="prihlaseni">
       <h2 class="nadpis">Přihlášení na<br>minitábor</h2>
       <ol class="kroky">
@@ -129,6 +135,7 @@
         </li>
       </ol>
     </section>
+    -->
 
     <!-- ============ 6. KONTAKTY ============ -->
     <section class="list list--kontakty" id="kontakty">
