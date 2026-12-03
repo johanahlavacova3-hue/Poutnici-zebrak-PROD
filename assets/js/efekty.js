@@ -4,6 +4,9 @@
 (function () {
   'use strict';
 
+  /* po načtení (i po obnovení stránky) začít nahoře – Safari jinak vrací starou pozici a horní nápisy pak schová lišta */
+  if (!location.hash && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+
   /* ---- vedoucí a patička z assets/js/udaje.js (vyplňuje se jen tam) ---- */
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var telHref = function (t) { return 'tel:' + String(t).replace(/[^\d+]/g, ''); };

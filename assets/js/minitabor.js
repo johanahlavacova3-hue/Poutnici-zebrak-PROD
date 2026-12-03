@@ -44,7 +44,11 @@
     var pc = window.innerWidth >= 1100, u = sirkaOkna / 1920;
     var cilovaVyska = pc ? 560 * u : window.innerWidth * 0.5;      // ať náhradní (vyšší) písmo nepřeteče do textu nad a pod
     obal.style.fontSize = '100px';
+    // měří se vždy s konečným číslem (ne s „0“ z dopočítávání), jinak by číslo po dopočítání bylo moc velké
+    var ted = cislo.textContent;
+    if (cil !== null) cislo.textContent = String(cil);
     var r = vnitrek.getBoundingClientRect();
+    cislo.textContent = ted;
     var w = r.width || 1, h = r.height || 1;
     obal.style.fontSize = Math.min(100 * cilova / w, 100 * cilovaVyska / h) + 'px';
   }
