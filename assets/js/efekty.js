@@ -24,12 +24,14 @@
       id = id.trim(); return seznam.filter(function (v) { return v.id === id; })[0];
     }).filter(Boolean);
     var sRoli = !kam.hasAttribute('data-bez-role');
+    var polePole = kam.getAttribute('data-funkce');   // např. data-funkce="funkceMinitabor" = funkce ze zvláštního sloupce
+    var funkce = function (v) { return (polePole && v[polePole]) || v.role; };
     kam.innerHTML = vyber.map(function (v) {
       var kontakt = (v.tel ? '<a href="' + telHref(v.tel) + '">' + esc(v.tel.replace(/^\+/, '+ ')) + '</a>' : '') +
                     (v.mail ? '<a href="mailto:' + esc(v.mail) + '">' + esc(v.mail) + '</a>' : '');
       if (kam.getAttribute('data-sablona') === 'kontakt') {
         return '<div class="kontakt">' + foto(v, 'kontakt__foto') + '<div class="kontakt__text"><h3 class="titulek">' + esc(v.jmeno) + '</h3>' +
-          (sRoli && v.role ? '<p class="kontakt__role">' + esc(v.role) + '</p>' : '') + kontakt + '</div></div>';
+          (sRoli && funkce(v) ? '<p class="kontakt__role">' + esc(funkce(v)) + '</p>' : '') + kontakt + '</div></div>';
       }
       return '<li class="vedouci">' + foto(v, 'vedouci__foto') + '<div class="vedouci__text"><h3 class="titulek">' + esc(v.jmeno) + '</h3>' +
         (v.prezdivka ? '<p class="vedouci__prezdivka">' + esc(v.prezdivka) + '</p>' : '') +
