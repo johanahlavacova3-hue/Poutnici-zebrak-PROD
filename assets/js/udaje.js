@@ -11,12 +11,12 @@
    Když fotka chybí, ukáže se šedý rámeček s panáčkem.
    ========================================================= */
 window.VEDOUCI = [
-  { id: 'feke',   jmeno: 'Tomáš Černý', prezdivka: 'Fekete', role: 'Hlavní vedoucí', funkceMinitabor: '', tel: '+ 420 603 781 435', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/01.jpg' },
-  { id: 'joza',  jmeno: 'Johana Hlaváčová',  prezdivka: 'Jóža',     role: 'Vedoucí', funkceMinitabor: '', tel: '+420 774 431 012', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/02.jpg' },
-  { id: 'bara',     jmeno: 'Bára Elgerová', prezdivka: '',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/03.jpg' },
+  { id: 'feke',   jmeno: 'Tomáš Černý', prezdivka: 'Fekete', role: 'Hlavní vedoucí', funkceMinitabor: 'Hlavní vedoucí', tel: '+ 420 603 781 435', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/01.jpg' },
+  { id: 'joza',  jmeno: 'Johana Hlaváčová',  prezdivka: 'Jóža',     role: 'Vedoucí', funkceMinitabor: 'Správce přihlášek', tel: '+420 774 431 012', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/02.jpg' },
+  { id: 'bara',     jmeno: 'Bára Elgerová', prezdivka: '',     role: 'Vedoucí', funkceMinitabor: 'Programová vedoucí',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/03.jpg' },
   { id: 'honzik',     jmeno: 'Jan Šimurda', prezdivka: 'Pan učitel',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/04.jpg' },
   { id: 'stepan',     jmeno: 'Štěpán Kolář', prezdivka: '',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/05.jpg' },
-  { id: 'david',     jmeno: 'David Elger', prezdivka: '',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/06.jpg' },
+  { id: 'david',     jmeno: 'David Elger', prezdivka: '',     role: 'Vedoucí', funkceMinitabor: 'Programový vedoucí',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/06.jpg' },
   { id: 'kohy',     jmeno: 'Vojta Kohout', prezdivka: 'Kohy',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/07.jpg' },
   { id: 'houska',     jmeno: 'Tomáš Houska', prezdivka: 'Houskin',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/08.jpg' },
   { id: 'anicka',     jmeno: 'Anička Sýkorová', prezdivka: 'Ta nová',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/09.jpg' },
