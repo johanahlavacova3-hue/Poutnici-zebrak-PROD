@@ -78,6 +78,7 @@
   var odkaz = el('prihlaskaOdkaz'), qr = el('qr');
   if (C.PRIHLASKA_URL) {
     odkaz.href = C.PRIHLASKA_URL; odkaz.target = '_blank'; odkaz.rel = 'noopener';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prihlaska]'), function (a) { a.href = C.PRIHLASKA_URL; });
     var kresli = function () {
       if (typeof window.qrcode !== 'function') return;
       var q = window.qrcode(0, 'M'); q.addData(C.PRIHLASKA_URL); q.make();

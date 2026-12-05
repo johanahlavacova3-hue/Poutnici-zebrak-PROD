@@ -932,10 +932,35 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 .paticka__fb { display: inline-flex; align-items: center; gap: .45em; }
 .paticka__fb svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
 
-/* Chci na minitábor: termín a cena s ikonkami (stejné jako v O minitáboře) */
+/* Chci na minitábor: důležité termíny + termín a cena s ikonkami */
+.terminy { margin-top: 8px; }
+.terminy .titulek { margin-bottom: 14px; }
+.terminy__seznam { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.terminy__bod { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: baseline; }
+.terminy__datum { font-family: var(--pismo-logo); font-weight: 900; font-size-adjust: none; font-size: 36px; line-height: 1; color: var(--oranz); white-space: nowrap; }
+.terminy__bod .maly-text { margin: 0; }
+@media (max-width: 1099px) { .terminy__datum .terminy__nove { display: block; width: max-content; margin: 6px 0 0; vertical-align: 0; } }
+.terminy__nove { display: inline-block; margin-left: .4em; padding: .3em .6em .25em; border-radius: 999px; background: var(--oranz); color: #fff; font-family: var(--pismo); font-weight: 400; font-size-adjust: cap-height .72; font-size: 14px; line-height: 1; vertical-align: .55em; }
 .info--chci { margin-top: 8px; }
 @media (min-width: 1100px) {
-  .list--chci .info--chci { position: absolute; inset: auto; left: 0; top: calc(430 * var(--u)); width: calc(960 * var(--u)); height: calc(130 * var(--u)); margin: 0; }
-  .list--chci .info__polozka--termin { top: 0; left: calc(166 * var(--u)); width: calc(320 * var(--u)); }
-  .list--chci .info__polozka--cena   { top: 0; left: calc(640 * var(--u)); width: calc(300 * var(--u)); }
+  .list--chci .terminy { left: calc(42 * var(--u)); top: calc(282 * var(--u)); width: calc(920 * var(--u)); margin: 0; }
+  .terminy .titulek { margin: 0 0 calc(22 * var(--u)); }
+  .terminy__seznam { grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--u)); }
+  .terminy__bod { display: block; }
+  .terminy__datum { display: block; font-size: calc(46 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .terminy__nove { font-size: calc(15 * var(--u)); }
+  .terminy__bod .maly-text { font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
+  .list--chci .info--chci { position: absolute; inset: auto; left: 0; top: calc(482 * var(--u)); width: calc(960 * var(--u)); height: calc(110 * var(--u)); margin: 0; }
+  .list--chci .info__polozka--termin { top: 0; left: calc(150 * var(--u)); width: calc(320 * var(--u)); }
+  .list--chci .info__polozka--cena   { top: 0; left: calc(575 * var(--u)); width: calc(300 * var(--u)); }
+}
+
+/* O minitáboře: text může být libovolně dlouhý – ikonky (Místo, Věk, Termín, Cena) jdou vždy až pod něj */
+.list--omin .info { margin-top: 28px; }
+@media (min-width: 1100px) {
+  .list--omin { height: auto; min-height: calc(1022 * var(--u)); padding: calc(208 * var(--u)) 0 calc(40 * var(--u)); }
+  .list--omin > .odstavec { position: relative; left: 0; top: 0; margin-left: calc(42 * var(--u)); }
+  .list--omin > .info { position: relative; inset: auto; display: block; margin-top: calc(80 * var(--u)); }
+  .list--omin .info__polozka { position: relative; top: 0; min-height: calc(141 * var(--u)); }
+  .list--omin .info__polozka:last-child { min-height: 0; }
 }
