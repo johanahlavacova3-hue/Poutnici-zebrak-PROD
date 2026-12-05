@@ -9,7 +9,7 @@
    Když fotka chybí, ukáže se šedý rámeček s panáčkem.
    ========================================================= */
 window.VEDOUCI = [
-  { id: 'feke',   jmeno: 'Tomáš Černý', prezdivka: 'Fekete', role: 'Hlavní vedoucí', tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/01.jpg' },
+  { id: 'feke',   jmeno: 'Tomáš Černý', prezdivka: 'Fekete', role: 'Hlavní vedoucí', tel: '+ 420 603 781 435', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/01.jpg' },
   { id: 'joza',  jmeno: 'Johana Hlaváčová',  prezdivka: 'Jóža',     role: 'Vedoucí', tel: '+420 774 431 012', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/02.jpg' },
   { id: 'bara',     jmeno: 'Bára Elgerová', prezdivka: '',     role: 'Vedoucí',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/03.jpg' },
   { id: 'honzik',     jmeno: 'Jan Šimurda', prezdivka: 'Pan učitel',     role: 'Vedoucí',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/04.jpg' },
@@ -43,7 +43,7 @@ window.ODDIL = {
   ucet: '',                                             // číslo účtu pro platby (nepovinné; spolek má 2900096887/2010)
   mail: 'turistika.zebrak@seznam.cz',
   facebook: 'https://www.facebook.com/T.O.Poutnici',        // odkaz na Facebook oddílu
-  tel: '+420 333 444 555',
+  tel: '+420 603 781 435',
   schuzky: 'Každý pátek 16.00–17.30',
   klubovna: 'Vápenice 56, Žebrák'
 };
