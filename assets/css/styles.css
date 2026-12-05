@@ -505,8 +505,11 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .list--kontakty { display: block; }
   .list--kontakty .kontakty { grid-row: auto; }
   .list--kontakty .kontakt { left: calc(40 * var(--u)); }
-  .list--kontakty .kontakt:first-child { top: calc(672 * var(--u)); }
-  .list--kontakty .kontakt:last-child { top: calc(822 * var(--u)); }
+  /* kontakty pod sebou, zarovnané odspodu (poslední na 822, každý další o 150 výš) – vejdou se až 4 */
+  .list--kontakty .kontakt:nth-last-child(1) { top: calc(822 * var(--u)); }
+  .list--kontakty .kontakt:nth-last-child(2) { top: calc(672 * var(--u)); }
+  .list--kontakty .kontakt:nth-last-child(3) { top: calc(522 * var(--u)); }
+  .list--kontakty .kontakt:nth-last-child(4) { top: calc(372 * var(--u)); }
   .list--kontakty .kontakt__text { left: calc(141 * var(--u)); }
   /* řádky 25 px od sebe: verzálky 13 px + mezera 12 px (text je oříznutý na verzálky) */
   .kontakt__role, .list--kontakty .kontakt__text a { font-size: calc(18 * var(--u)); line-height: calc(25 * var(--u)); margin: 0 0 calc(12 * var(--u)); }
