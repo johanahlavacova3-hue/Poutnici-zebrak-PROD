@@ -51,7 +51,10 @@
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Kontakt</h2>' +
           (O.mail ? '<p><a href="mailto:' + esc(O.mail) + '">' + esc(O.mail) + '</a></p>' : '') +
           (O.tel ? '<p><a href="' + telHref(O.tel) + '">' + esc(O.tel.replace(/^\+/, '+ ')) + '</a></p>' : '') +
-          r(O.schuzky) + r(O.klubovna) + '</div>' +
+          r(O.schuzky) + r(O.klubovna) +
+          (O.facebook ? '<p><a class="paticka__fb" href="' + esc(O.facebook) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>' +
+            'Facebook</a></p>' : '') + '</div>' +
         '<nav class="paticka__sl" aria-label="Odkazy v patičce"><h2 class="paticka__nadpis">Stránky</h2>' +
           odkazy + '<p><a href="ochrana-udaju">Ochrana osobních údajů</a></p></nav>' +
       '</div>' +

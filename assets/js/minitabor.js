@@ -22,8 +22,8 @@
 
   // termín v textu podle nastavení
   var mes = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
-  var t = el('terminText');
-  if (t) t.textContent = start.getDate() + '. ' + mes[start.getMonth()] + ' – ' + konec.getDate() + '. ' + mes[konec.getMonth()] + ' ' + konec.getFullYear();
+  var terminTxt = start.getDate() + '. ' + mes[start.getMonth()] + ' – ' + konec.getDate() + '. ' + mes[konec.getMonth()] + ' ' + konec.getFullYear();
+  Array.prototype.forEach.call(document.querySelectorAll('#terminText, [data-termin]'), function (t) { t.textContent = terminTxt; });
   if (el('odkazMapy') && C.MAPY_URL) el('odkazMapy').href = C.MAPY_URL;
   if (el('zavaznaOdkaz') && C.ZAVAZNA_URL) {
     el('zavaznaOdkaz').href = C.ZAVAZNA_URL;
