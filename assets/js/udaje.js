@@ -46,6 +46,6 @@ window.ODDIL = {
   mail: 'turistika.zebrak@seznam.cz',
   facebook: 'https://www.facebook.com/T.O.Poutnici',        // odkaz na Facebook oddílu
   tel: '+420 603 781 435',
-  schuzky: 'Každý pátek 16.00–17.30',
-  klubovna: 'Vápenice 56, Žebrák'
+  schuzky: 'Osobně každý pátek 16.00–17.30 hod., Vápenice 56, Žebrák',
+  klubovna: ''
 };
