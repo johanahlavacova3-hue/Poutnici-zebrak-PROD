@@ -25,7 +25,7 @@ window.VEDOUCI = [
   { id: 'pety',    jmeno: 'Pety Marková', prezdivka: 'Pety',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/10.jpg' },
    { id: 'ada',    jmeno: 'Adéla Kapalová', prezdivka: 'Áďa',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/13.jpg' },
   { id: 'vojta',    jmeno: 'Vojta Valta', prezdivka: '',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/14.jpg' },
-   { id: 'kuba',    jmeno: 'Kuba Grajcár', prezdivka: 'Máma',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/15.jpg' },
+   { id: 'kuba',    jmeno: 'Kuba Grajcár', prezdivka: 'Chůva',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/15.jpg' },
   { id: 'katy',    jmeno: 'Katy Pelcová', prezdivka: 'Katrix',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/16.jpg' }
 ];
 
