@@ -20,12 +20,12 @@ window.VEDOUCI = [
   { id: 'kohy',     jmeno: 'Vojta Kohout', prezdivka: 'Kohy',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/07.jpg' },
   { id: 'houska',     jmeno: 'Tomáš Houska', prezdivka: 'Houskin',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/08.jpg' },
   { id: 'anicka',     jmeno: 'Anička Sýkorová', prezdivka: 'Ta nová',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/09.jpg' },
-  { id: 'choros',    jmeno: 'Jirka Jaroš', prezdivka: 'Choroš',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/10.jpg' },
   { id: 'bubak',    jmeno: 'Alžběta Collins', prezdivka: 'BUBU',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/11.jpg' },
   { id: 'bobik',    jmeno: 'Robin Roušal', prezdivka: 'Bobin',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/12.jpg' },
-  { id: 'ada',    jmeno: 'Adéla Kapalová', prezdivka: 'Áďa',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/13.jpg' },
+  { id: 'pety',    jmeno: 'Pety Marková', prezdivka: 'Pety',     role: 'Vedoucí', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/10.jpg' },
+   { id: 'ada',    jmeno: 'Adéla Kapalová', prezdivka: 'Áďa',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/13.jpg' },
   { id: 'vojta',    jmeno: 'Vojta Valta', prezdivka: '',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/14.jpg' },
-  { id: 'kuba',    jmeno: 'Kuba Grajcár', prezdivka: 'Máma',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/15.jpg' },
+   { id: 'kuba',    jmeno: 'Kuba Grajcár', prezdivka: 'Máma',     role: 'Instruktor', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/15.jpg' },
   { id: 'katy',    jmeno: 'Katy Pelcová', prezdivka: 'Katrix',     role: 'Instruktorka', funkceMinitabor: '',        tel: '', mail: 'turistika.zebrak@seznam.cz', foto: 'assets/img/vedouci/16.jpg' }
 ];
 
