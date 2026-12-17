@@ -37,7 +37,8 @@ window.VEDOUCI = [
 window.ODDIL = {
   nazev: 'Poutníci',
   podtitul: 'Turistický oddíl Žebrák',
-  provozovatel: 'STŘELA Žebrák, z.s.',                  // údaje podle strelazebrak.cz (Kontakt, GDPR)
+  provozovatel: 'STŘELA Žebrák, z.s.',
+  web: 'https://strelazebrak.cz',                     // odkaz na web spolku (v patičce u provozovatele)                  // údaje podle strelazebrak.cz (Kontakt, GDPR)
   sidlo: 'Vápenice 56, 267 53 Žebrák',
   ico: '228 47 499',
   rejstrik: 'Spolek zapsaný ve spolkovém rejstříku vedeném Městským soudem v Praze, oddíl L, vložka 22170',

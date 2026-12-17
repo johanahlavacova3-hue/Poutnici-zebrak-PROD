@@ -735,8 +735,8 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 }
 
 /* rozestupy mezi listy na úvodu jako u Minitábora (barevné listy na sebe navazují) */
-.stranka-uvod .list--vedouci { margin-top: 64px; }
-@media (min-width: 1100px) { .stranka-uvod .list--vedouci { margin-top: calc(140 * var(--u)); } }
+.stranka-uvod .list--vedouci, .stranka-minitabor .list--vedouci { margin-top: 64px; }
+@media (min-width: 1100px) { .stranka-uvod .list--vedouci, .stranka-minitabor main > .list--vedouci { margin-top: calc(140 * var(--u)); } }
 .stranka-404 .list--makame { min-height: calc(100vh - var(--vyska-hlavicky)); }
 
 @media (prefers-reduced-motion: no-preference) {

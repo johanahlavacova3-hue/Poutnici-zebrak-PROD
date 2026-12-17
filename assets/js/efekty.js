@@ -49,7 +49,7 @@
     pat.innerHTML =
       '<div class="paticka__obsah">' +
         '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="./">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
-        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.datovka, 'Datová schránka: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
+        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + (O.web ? '<p><a href="' + esc(O.web) + '" target="_blank" rel="noopener">' + esc(O.provozovatel) + ' ↗</a></p><p><a href="' + esc(O.web) + '" target="_blank" rel="noopener">' + esc(O.web.replace(/^https?:\/\//, '')) + '</a></p>' : r(O.provozovatel)) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.datovka, 'Datová schránka: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Kontakt</h2>' +
           (O.mail ? '<p><a href="mailto:' + esc(O.mail) + '">' + esc(O.mail) + '</a></p>' : '') +
           (O.tel ? '<p><a href="' + telHref(O.tel) + '">' + esc(O.tel.replace(/^\+/, '+ ')) + '</a></p>' : '') +
