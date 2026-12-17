@@ -980,3 +980,7 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .tl-velke.tl-velke--decentni:hover { padding-right: calc(62 * var(--u)) !important; }
   .tl-velke.tl-velke--decentni::after { right: calc(22 * var(--u)); }
 }
+
+/* patička: viditelný odkaz na web spolku */
+.paticka a.paticka__odkaz { color: var(--modra); text-decoration: underline; text-underline-offset: .2em; }
+.paticka a.paticka__odkaz:hover { color: var(--oranz); }
